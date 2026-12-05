@@ -35,6 +35,26 @@ Hashes and compressed sizes can change with source/formatting or Node's zlib
 version. The repeatable initial closure and disjoint route entries, rather than
 specific hashed filenames, are the CI assertions.
 
+## Dependency update 2026-12 (`boilerplates#1745`)
+
+Same source, `npm ci` + `vp build` + `node scripts/bundle-size.mjs dist --assert-lazy`
+on Node 26.14.0 / npm 11.16.0 (macOS arm64), previous `dev` lockfile versus the
+updated one (Vite+ 1.9.0, React 19.3, i18next 27, Motion 15):
+
+| Metric                   | Previous `dev` | Updated deps |
+| ------------------------ | -------------: | -----------: |
+| Initial JavaScript       |      438,305 B |    479,443 B |
+| Initial JavaScript, gzip |      141,066 B |    153,044 B |
+
+The growth is upstream library code (react-dom 19.3 client build +89 kB source,
+i18next 27 +15 kB source), not configuration. Vendor groups moved from the
+deprecated `rollupOptions.output.manualChunks` to Rolldown
+`rolldownOptions.output.codeSplitting.groups` with whole-package matching: the
+old `node_modules/react` prefix also swallowed react-router, react-redux,
+react-i18next and react-hook-form, so the `router` chunk was never emitted. Motion
+has no forced group any more (a named group pulled it into the entry's static
+imports); automatic splitting keeps all Motion code in lazy Animation chunks.
+
 ## Reproduce
 
 In the delivered checkout, with the documented Node/npm versions:

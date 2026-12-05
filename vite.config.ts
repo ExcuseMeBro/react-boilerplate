@@ -3,6 +3,13 @@ import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig, loadEnv, lazyPlugins } from "vite-plus";
 
+const vendorChunks = [
+  ["react", "react|react-dom|scheduler"],
+  ["router", "react-router|react-router-dom"],
+  ["query", "@tanstack[\\\\/](?:react-query|query-core)"],
+  ["i18n", "i18next|react-i18next|i18next-browser-languagedetector"],
+] as const;
+
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), "");
 
@@ -41,24 +48,15 @@ export default defineConfig(({ mode }) => {
       sourcemap: mode !== "production",
       target: "es2022",
       cssMinify: "lightningcss",
-      rollupOptions: {
+      rolldownOptions: {
         output: {
-          manualChunks(id: string) {
-            if (id.includes("node_modules/react") || id.includes("node_modules/react-dom")) {
-              return "react";
-            }
-            if (id.includes("node_modules/react-router-dom")) {
-              return "router";
-            }
-            if (id.includes("node_modules/@tanstack/react-query")) {
-              return "query";
-            }
-            if (id.includes("node_modules/i18next") || id.includes("node_modules/react-i18next")) {
-              return "i18n";
-            }
-            if (id.includes("node_modules/motion")) {
-              return "motion";
-            }
+          // Match whole package directories: a bare "node_modules/react" prefix also
+          // captured react-router, react-redux, react-i18next and react-hook-form.
+          codeSplitting: {
+            groups: vendorChunks.map(([name, packages]) => ({
+              name,
+              test: new RegExp(`[\\\\/]node_modules[\\\\/](?:${packages})[\\\\/]`),
+            })),
           },
         },
       },
