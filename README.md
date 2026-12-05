@@ -7,8 +7,8 @@
 A modular, REST-first React starter powered by [Vite+](https://viteplus.dev/).
 
 [![React](https://img.shields.io/badge/React_19-151923?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev/)
-[![TypeScript](https://img.shields.io/badge/TypeScript_6-151923?style=for-the-badge&logo=typescript&logoColor=3178C6)](https://www.typescriptlang.org/)
-[![Vite+](https://img.shields.io/badge/Vite%2B_1.5-151923?style=for-the-badge&logo=vite&logoColor=BD34FE)](https://viteplus.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript_7-151923?style=for-the-badge&logo=typescript&logoColor=3178C6)](https://www.typescriptlang.org/)
+[![Vite+](https://img.shields.io/badge/Vite%2B_1.9-151923?style=for-the-badge&logo=vite&logoColor=BD34FE)](https://viteplus.dev/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_4-151923?style=for-the-badge&logo=tailwindcss&logoColor=06B6D4)](https://tailwindcss.com/)
 
 **Typed APIs · Secure auth patterns · EN / UZ / RU · GitHub Actions CI**
@@ -57,7 +57,7 @@ Review the diff and run `npm run verify` after configuration.
 | Layer              | Tools                                                              |
 | ------------------ | ------------------------------------------------------------------ |
 | Toolchain          | Vite+ · Rolldown · Oxfmt · Oxlint · Vitest                         |
-| UI                 | React 19 · TypeScript 6 · Tailwind 4 · Motion                      |
+| UI                 | React 19 · TypeScript 7 · Tailwind 4 · Motion                      |
 | Data & forms       | TanStack Query · Redux Toolkit · React Hook Form                   |
 | Routing & language | React Router · i18next · English / Uzbek / Russian                 |
 | API & auth         | Scoped REST client · cookie/bearer modes · cancellation & timeouts |
