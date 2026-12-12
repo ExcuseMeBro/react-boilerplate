@@ -32,8 +32,8 @@ size, not browser timings, memory, HTTP compression settings or user latency.
   loaded with Animation instead. Shared React/Query/i18n dependencies stay eager.
 
 Hashes and compressed sizes can change with source/formatting or Node's zlib
-version. The repeatable initial closure and disjoint route entries, rather than
-specific hashed filenames, are the CI assertions.
+version. The local `--assert-lazy` check verifies the initial import closure and
+disjoint route entries, not specific hashed filenames.
 
 ## Dependency update 2026-12 (`boilerplates#1745`)
 
