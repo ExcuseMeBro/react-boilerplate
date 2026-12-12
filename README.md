@@ -11,7 +11,7 @@ A modular, REST-first React starter powered by [Vite+](https://viteplus.dev/).
 [![Vite+](https://img.shields.io/badge/Vite%2B_1.9-151923?style=for-the-badge&logo=vite&logoColor=BD34FE)](https://viteplus.dev/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_4-151923?style=for-the-badge&logo=tailwindcss&logoColor=06B6D4)](https://tailwindcss.com/)
 
-**Typed APIs · Secure auth patterns · EN / UZ / RU · GitHub Actions CI**
+**Typed APIs · Secure auth patterns · EN / UZ / RU**
 
 </div>
 
@@ -19,7 +19,7 @@ A modular, REST-first React starter powered by [Vite+](https://viteplus.dev/).
 
 ## 🚀 Quick start
 
-**Node 22.18+ + npm 11.16.0** (CI uses Node 22). See [.node-version](.node-version) and [engine ranges](package.json).
+**Node 22.18+ + npm 11.16.0**. See [.node-version](.node-version) and [engine ranges](package.json).
 
 ```sh
 python3 scripts/bootstrap.py --name my-app --dry-run
@@ -73,16 +73,9 @@ npm run build        # Production output → dist/
 npm run preview      # Local preview → :4173, not a production server
 ```
 
-## Continuous integration
+## Local verification
 
-[GitHub Actions](.github/workflows/ci.yml) runs on pull requests and pushes to
-`dev`. It uses `.node-version`, npm 11.16.0 from `packageManager`, `npm ci`
-and an npm download cache keyed by OS/architecture, resolved Node/npm versions
-and the lockfile. It does not cache `node_modules`. Actions are commit-pinned,
-permissions are read-only, checkout credentials are not retained and no production
-secrets are required. There are no ignored failures or audit threshold exemptions.
-
-Run the same gates locally:
+Run these checks before merging:
 
 ```sh
 npm ci
@@ -149,4 +142,4 @@ Paths stay under the configured API base; out-of-scope URLs and redirects are bl
 
 ## 📦 Deploy anywhere
 
-Run `npm ci && npm run verify`, then upload **`dist/`** to your static host over HTTPS. Route `/api/*` to your backend **before** the SPA fallback; other frontend routes should serve `index.html`. Configure CORS/cookies and CSP/HSTS/frame restrictions on your servers. Production source maps are disabled; dev/preview are not production servers. No cloud provider is required; the CI workflow verifies changes but does not deploy them.
+Run `npm ci && npm run verify`, then upload **`dist/`** to your static host over HTTPS. Route `/api/*` to your backend **before** the SPA fallback; other frontend routes should serve `index.html`. Configure CORS/cookies and CSP/HSTS/frame restrictions on your servers. Production source maps are disabled; dev/preview are not production servers. No cloud provider is required.
