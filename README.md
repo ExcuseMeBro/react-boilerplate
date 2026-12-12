@@ -58,7 +58,7 @@ Review the diff and run `npm run verify` after configuration.
 | ------------------ | ------------------------------------------------------------------ |
 | Toolchain          | Vite+ · Rolldown · Oxfmt · Oxlint · Vitest                         |
 | UI                 | React 19 · TypeScript 7 · Tailwind 4 · Motion                      |
-| Data & forms       | TanStack Query · Redux Toolkit · React Hook Form                   |
+| Data               | TanStack Query · Redux Toolkit                                     |
 | Routing & language | React Router · i18next · English / Uzbek / Russian                 |
 | API & auth         | Scoped REST client · cookie/bearer modes · cancellation & timeouts |
 

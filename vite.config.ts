@@ -51,7 +51,7 @@ export default defineConfig(({ mode }) => {
       rolldownOptions: {
         output: {
           // Match whole package directories: a bare "node_modules/react" prefix also
-          // captured react-router, react-redux, react-i18next and react-hook-form.
+          // captured react-router, react-redux and react-i18next.
           codeSplitting: {
             groups: vendorChunks.map(([name, packages]) => ({
               name,
