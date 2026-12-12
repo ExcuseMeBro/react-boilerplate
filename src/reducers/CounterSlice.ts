@@ -1,4 +1,4 @@
-import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
+import { createSlice } from "@reduxjs/toolkit";
 
 interface CounterState {
   count: number;
@@ -14,9 +14,6 @@ const counterSlice = createSlice({
   reducers: {
     increment: (state) => {
       state.count += 1;
-    },
-    addByAmount: (state, action: PayloadAction<number>) => {
-      state.count += action.payload;
     },
   },
 });
